@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>मैरी क्रिसमस - Special Wish</title>
+    <style>
+        /* CSS Styling */
+        body {
+            font-family: 'Arial', sans-serif;
+            /* Christmas Theme Gradient */
+            background: radial-gradient(circle, #228B22, #053b05, #8B0000);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden; 
+            text-align: center;
+        }
+
+        /* Firecracker Canvas */
+        #fireworksCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+            z-index: 10;
+            border: 5px solid #d4af37; /* Golden Border */
+            margin: 20px 0;
+        }
+
+        .hindi-title {
+            color: #c41e3a; /* Christmas Red */
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+            margin-top: 10px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        /* "Inki taraf se" Styling */
+        .from-section {
+            font-size: 1.3rem;
+            color: #1b5e20;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        #user-name-display {
+            color: #d81b60;
+            font-size: 1.6rem;
+            display: block;
+            margin-top: 5px;
+            text-transform: capitalize;
+        }
+
+        .wish-text {
+            font-size: 1.1rem;
+            color: #333;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        #photo-preview {
+            width: 100%;
+            height: 250px;
+            border: 3px dashed #c41e3a;
+            border-radius: 15px;
+            object-fit: cover;
+            display: block;
+            margin-bottom: 15px;
+            background-color: #f9f9f9;
+        }
+
+        /* Name Input Styling */
+        .name-input-field {
+            width: 90%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 2px solid #228B22;
+            border-radius: 10px;
+            font-size: 1rem;
+            text-align: center;
+            outline: none;
+        }
+
+        .upload-btn {
+            background-color: #c41e3a;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-bottom: 15px;
+            display: inline-block;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .share-btn {
+            background-color: #25d366; 
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px auto 0;
+            width: 100%;
+            font-weight: bold;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .decoration {
+            font-size: 2rem;
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="fireworksCanvas"></canvas>
+
+<div class="container">
+    <div class="decoration">🎄🎁🎅</div>
+    
+    <h1 class="hindi-title">मैरी क्रिसमस</h1>
+
+    <!-- Display Name Section -->
+    <div class="from-section">
+        इनकी तरफ से: 
+        <span id="user-name-display">आपका नाम</span>
+    </div>
+
+    <p class="wish-text">आपको और आपके परिवार को क्रिसमस की ढेर सारी शुभकामनाएं! ✨</p>
+
+    <!-- Photo Preview -->
+    <img id="photo-preview" src="https://via.placeholder.com/300x250?text=Apni+Sunder+Photo+Chunein" alt="Your Photo">
+
+    <!-- Name Input Box -->
+    <input type="text" id="name-input" class="name-input-field" placeholder="अपना नाम यहाँ लिखें..." oninput="updateName()">
+
+    <!-- Upload Button -->
+    <label for="file-upload" class="upload-btn">
+        📸 फोटो बदलें
+    </label>
+    <input type="file" id="file-upload" accept="image/*" onchange="previewImage(event)">
+
+    <!-- Share Button -->
+    <button class="share-btn" onclick="shareWebsite()">
+        🟢 दोस्तों को भेजें
+    </button>
+</div>
+
+<script>
+    // Name Update Function
+    function updateName() {
+        let nameInput = document.getElementById('name-input').value;
+        let nameDisplay = document.getElementById('user-name-display');
+        if (nameInput.trim() !== "") {
+            nameDisplay.innerText = nameInput;
+        } else {
+            nameDisplay.innerText = "आपका नाम";
+        }
+    }
+
+    // Photo Preview Function
+    function previewImage(event) {
+        var reader = new FileReader();
+        reader.onload = function(){
+            var output = document.getElementById('photo-preview');
+            output.src = reader.result;
+        };
+        reader.readAsDataURL(event.target.files[0]);
+    }
+
+    // Share Function
+    function shareWebsite() {
+        let name = document.getElementById('name-input').value || "किसी ने";
+        let shareText = `🎄 *मैरी क्रिसमस!* 🎅\n${name} ने आपके लिए एक खास क्रिसमस विश भेजी है, देखने के लिए नीचे लिंक पर क्लिक करें! 👇`;
+        
+        if (navigator.share) {
+            navigator.share({
+                title: 'मैरी क्रिसमस विश',
+                text: shareText,
+                url: window.location.href
+            }).then(() => console.log('Shared!'))
+            .catch(err => console.log('Error:', err));
+        } else {
+            alert("लिंक कॉपी करें और दोस्तों को भेजें!");
+        }
+    }
+
+    // --- Firecrackers Animation ---
+    const canvas = document.getElementById('fireworksCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let particles = [];
+
+    class Particle {
+        constructor(x, y, color) {
+            this.x = x;
+            this.y = y;
+            this.color = color;
+            this.velocity = { x: (Math.random() - 0.5) * 8, y: (Math.random() - 0.5) * 8 };
+            this.alpha = 1;
+            this.friction = 0.95;
+        }
+        draw() {
+            ctx.globalAlpha = this.alpha;
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, 2, 0, Math.PI * 2, false);
+            ctx.fillStyle = this.color;
+            ctx.fill();
+        }
+        update() {
+            this.velocity.x *= this.friction;
+            this.velocity.y *= this.friction;
+            this.x += this.velocity.x;
+            this.y += this.velocity.y;
+            this.alpha -= 0.01;
+        }
+    }
+
+    function createFirework() {
+        const x = Math.random() * canvas.width;
+        const y = Math.random() * canvas.height / 2;
+        const color = `hsl(${Math.random() * 360}, 50%, 50%)`;
+        for (let i = 0; i < 30; i++) {
+            particles.push(new Particle(x, y, color));
+        }
+    }
+
+    function animate() {
+        requestAnimationFrame(animate);
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p, i) => {
+            if (p.alpha > 0) { p.update(); p.draw(); }
+            else { particles.splice(i, 1); }
+        });
+        if (Math.random() < 0.05) createFirework();
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    });
+</script>
+
+</body>
+</html>
+<script async="async" data-cfasync="false" src="https://pl28315421.effectivegatecpm.com/2a6efd19719ff494b89505430b776364/invoke.js"></script>
+<div id="container-2a6efd19719ff494b89505430b776364"></div>
